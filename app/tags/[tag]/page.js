@@ -1,6 +1,17 @@
 import PostsList from '../../components/postsList';
 import SearchBox from '../../components/search-box';
-import { getPostsByTagSlug, getTagBySlug, getAllTags, getSearchIndex, getTagSlug } from '../../../lib/posts';
+import {
+  getPostsByTagSlug,
+  getTagBySlug,
+  getAllTags,
+  getSearchIndex,
+  getTagSlug,
+} from '../../../lib/posts';
+import {
+  siteMetadata,
+  jsonLdWebPage,
+  jsonLdBreadcrumb,
+} from '../../../lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
@@ -18,12 +29,13 @@ export async function generateMetadata({ params }) {
     return { title: 'Tema no encontrado' };
   }
   const capitalizedTag = tag.charAt(0).toUpperCase() + tag.slice(1);
-  return {
+  const posts = getPostsByTagSlug(slug);
+  return siteMetadata({
     title: `Artículos sobre #${capitalizedTag}`,
-    alternates: {
-      canonical: `/tags/${getTagSlug(tag)}`,
-    },
-  };
+    description: `${posts.length} artículos sobre ${capitalizedTag} en JotaEDRA. Tecnología, IA, salud y más en español.`,
+    path: `/tags/${getTagSlug(tag)}`,
+    type: 'website',
+  });
 }
 
 export default async function TagPage({ params }) {
@@ -37,8 +49,36 @@ export default async function TagPage({ params }) {
   const searchIndex = getSearchIndex();
   const capitalizedTag = tag.charAt(0).toUpperCase() + tag.slice(1);
 
+  const breadcrumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: `#${capitalizedTag}`, url: `/tags/${getTagSlug(tag)}` },
+  ];
+
   return (
     <div className="w-full">
+      {/* Structured data: WebPage + BreadcrumbList */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            jsonLdWebPage({
+              name: `Artículos sobre #${capitalizedTag}`,
+              url: `https://jotaedra.com/tags/${getTagSlug(tag)}`,
+              description: `${posts.length} artículos sobre ${capitalizedTag} en JotaEDRA.`,
+            })
+          ).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLdBreadcrumb(breadcrumbs)).replace(
+            /</g,
+            '\\u003c'
+          ),
+        }}
+      />
+
       <header className="py-10 text-center border-b border-slate-200/50 dark:border-slate-800/50 mb-8">
         <h1 className="text-3xl md:text-4xl font-extrabold font-display tracking-tight text-slate-800 dark:text-slate-100">
           Artículos sobre <span className="text-indigo-600 dark:text-sky-400">#{capitalizedTag}</span>

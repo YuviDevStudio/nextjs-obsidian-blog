@@ -10,6 +10,9 @@ export default function Page() {
 
   return (
     <div className="w-full">
+      {/* Page heading (homepage H1) */}
+      <h1 className="sr-only">JotaEDRA — IA, tecnología, salud y más</h1>
+
       {/* Featured Section */}
       <section className="mb-10">
         <div className="flex items-center justify-between mb-4 px-2">
@@ -24,7 +27,10 @@ export default function Page() {
       <div className="flex flex-col lg:flex-row gap-8 items-start my-8 w-full">
         {/* Left Column: Posts List */}
         <div className="w-full lg:flex-grow lg:max-w-[780px]">
-          <PostsList posts={allPostsData} title="Lo Último" />
+          <PostsList
+            posts={allPostsData.slice(3)}
+            title="Lo Último"
+          />
         </div>
 
         {/* Right Column: Sidebar */}

@@ -38,8 +38,8 @@ export default function sitemap() {
     ...tags.map((tag) => ({
       url: `${SITE_URL}/tags/${getTagSlug(tag)}`,
       lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.5,
+      changeFrequency: 'monthly',
+      priority: 0.3,
     })),
   ];
 }

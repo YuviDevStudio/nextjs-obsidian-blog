@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Date from './date'
 import ResponsiveImage from './responsive-image'
+import { getImageDimensions } from '../../lib/seo'
 
 export default function PostsList({ posts = [], title = 'Lo Último' }) {
   return (
@@ -27,6 +28,8 @@ export default function PostsList({ posts = [], title = 'Lo Último' }) {
                     <ResponsiveImage
                       src={featured_image}
                       alt={postTitle || ''}
+                      width={getImageDimensions(featured_image).width}
+                      height={getImageDimensions(featured_image).height}
                       sizes="(max-width: 640px) 100vw, 200px"
                       priority={false}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 scale-100 group-hover:scale-105"

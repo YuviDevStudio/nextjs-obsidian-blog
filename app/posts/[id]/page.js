@@ -4,6 +4,12 @@ import {
   getRelatedPosts,
   getTagSlug,
 } from '../../../lib/posts';
+import {
+  siteMetadata,
+  jsonLdArticle,
+  jsonLdBreadcrumb,
+  getImageDimensions,
+} from '../../../lib/seo';
 import Date from '../../components/date';
 import MarkdownRenderer from '../../components/markdown-renderer';
 import RelatedPosts from '../../components/relatedPosts';
@@ -19,15 +25,14 @@ export async function generateMetadata({ params }) {
   if (!postData) {
     return { title: 'Post no encontrado' };
   }
-  return {
+  const image = postData.featured_image || '/favicon.png';
+  return siteMetadata({
     title: postData.title || 'JotaEDRA',
     description: postData.description || undefined,
-    // Public short URL (/:slug) is the canonical one. /posts/:slug serves
-    // the same content via internal rewrite, so point Google at one URL.
-    alternates: {
-      canonical: `/${resolvedParams.id}`,
-    },
-  };
+    path: `/${resolvedParams.id}`,
+    image,
+    type: 'article',
+  });
 }
 
 export async function generateStaticParams() {
@@ -42,10 +47,45 @@ export default async function Post({ params }) {
     notFound();
   }
 
+  const image = postData.featured_image || '/favicon.png';
+  const imageMeta = getImageDimensions(postData.featured_image);
+  const capitalizedTags = (postData.tags || []).map(
+    (t) => t.charAt(0).toUpperCase() + t.slice(1)
+  );
+
+  const breadcrumbs = [
+    { name: 'Inicio', url: '/' },
+    ...capitalizedTags.map((t, i) => ({
+      name: `#${t}`,
+      url: `/tags/${getTagSlug(postData.tags[i])}`,
+    })),
+    { name: postData.title, url: `/${resolvedParams.id}` },
+  ];
+
   return (
     <div className="w-full flex justify-center items-start py-6">
       {/* Center Column: Main readable article content */}
       <article className="w-full max-w-[720px] flex-grow px-2 md:px-0">
+        {/* Structured data: Article + BreadcrumbList */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLdArticle(postData)).replace(
+              /</g,
+              '\\u003c'
+            ),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLdBreadcrumb(breadcrumbs)).replace(
+              /</g,
+              '\\u003c'
+            ),
+          }}
+        />
+
         {/* Navigation back */}
         <Link
           href="/"
@@ -68,6 +108,36 @@ export default async function Post({ params }) {
           Volver al inicio
         </Link>
 
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Migas de pan"
+          className="mb-4 text-xs md:text-sm text-slate-500 dark:text-slate-400"
+        >
+          <ol className="flex flex-wrap items-center gap-1.5">
+            {breadcrumbs.map((crumb, i) => (
+              <li key={i}>
+                {i < breadcrumbs.length - 1 ? (
+                  <a
+                    href={crumb.url}
+                    className="hover:text-indigo-600 dark:hover:text-sky-400 hover:underline underline-offset-2"
+                  >
+                    {crumb.name}
+                  </a>
+                ) : (
+                  <span aria-current="page" className="font-semibold text-slate-700 dark:text-slate-200">
+                    {crumb.name}
+                  </span>
+                )}
+                {i < breadcrumbs.length - 1 && (
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                    /
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         {/* Article header details */}
         <header className="mb-6">
           {postData.tags && postData.tags.length > 0 && (
@@ -89,7 +159,9 @@ export default async function Post({ params }) {
           <h1 className="text-3xl md:text-4xl font-extrabold font-display text-slate-800 dark:text-slate-100 leading-tight mb-3">
             {postData.title}
           </h1>
-          <div className="flex items-center text-xs text-slate-400 dark:text-slate-500 font-medium">
+          <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 font-medium">
+            <span>Por JotaEDRA</span>
+            <span>·</span>
             <span>Publicado el:</span>
             <span className="ml-1 text-slate-500 dark:text-slate-400">
               <Date dateString={postData.date} />
@@ -103,6 +175,8 @@ export default async function Post({ params }) {
             <ResponsiveImage
               src={postData.featured_image}
               alt={postData.title || ''}
+              width={imageMeta.width}
+              height={imageMeta.height}
               sizes="(max-width: 640px) 100vw, 720px"
               priority
               className="absolute inset-0 w-full h-full object-cover"
