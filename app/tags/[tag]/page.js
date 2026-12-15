@@ -35,6 +35,9 @@ export async function generateMetadata({ params }) {
     description: `${posts.length} artículos sobre ${capitalizedTag} en JotaEDRA. Tecnología, IA, salud y más en español.`,
     path: `/tags/${getTagSlug(tag)}`,
     type: 'website',
+    // Thin tag pages (fewer than 3 posts) stay crawlable for internal
+    // linking but out of the index; see app/sitemap.js for the same rule.
+    noIndex: posts.length < 3,
   });
 }
 

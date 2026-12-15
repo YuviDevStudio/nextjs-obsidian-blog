@@ -32,6 +32,10 @@ export async function generateMetadata({ params }) {
     path: `/${resolvedParams.id}`,
     image,
     type: 'article',
+    publishedTime: postData.date || undefined,
+    modifiedTime: postData.updated || postData.modified || postData.date || undefined,
+    authors: [postData.author || 'Jorge Da Rocha'],
+    tags: Array.isArray(postData.tags) ? postData.tags : undefined,
   });
 }
 

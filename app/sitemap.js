@@ -1,4 +1,9 @@
-import { getSortedPostsData, getAllTags, getTagSlug } from '../lib/posts';
+import {
+  getSortedPostsData,
+  getAllTags,
+  getTagSlug,
+  getPostsByTag,
+} from '../lib/posts';
 
 const SITE_URL = 'https://jotaedra.com';
 
@@ -35,11 +40,15 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.8,
     })),
-    ...tags.map((tag) => ({
-      url: `${SITE_URL}/tags/${getTagSlug(tag)}`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.3,
-    })),
+    // Only tag pages with 3+ posts are indexable (thin ones are noindex
+    // in app/tags/[tag]/page.js), so only those belong in the sitemap.
+    ...tags
+      .filter((tag) => getPostsByTag(tag).length >= 3)
+      .map((tag) => ({
+        url: `${SITE_URL}/tags/${getTagSlug(tag)}`,
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.3,
+      })),
   ];
 }
