@@ -5,8 +5,8 @@ date: 2026-11-16
 tags: [hermes, tailscale, ios, tutorial, redes]
 keywords: ["hermes ios remoto", "tailscale hermes", "acceso remoto hermes", "hermes serve 0.0.0.0", "hermes dashboard session token"]
 categories: [Hermes, Tutoriales, Redes]
-featured_image: /posts/images/virtual-mac-ipad-portada.webp
-alt: "Mac conectado a un iPad por Wi-Fi, ilustrando la idea de acceder a tu Mac desde un dispositivo iOS desde fuera de casa"
+featured_image: /posts/images/hermes-tailscale-portada.webp
+alt: "Un iPhone en una cafetería conectado mediante un túnel cifrado de Tailscale con un Mac en casa"
 ---
 
 # Acceder a Hermes desde el iPhone cuando no estás en casa (con Tailscale)
@@ -15,7 +15,7 @@ Imagina esta escena: estás en una cafetería con datos móviles, te viene una i
 
 Esta guía es exactamente para eso: hacer que tu iPhone pueda hablar con tu Mac desde cualquier sitio, sin tener que abrir puertos en el router ni exponer Hermes a internet abierto. Usamos Tailscale, que crea una red privada cifrada entre tus dispositivos.
 
-![Diagrama de red: tu Mac y tu iPhone conectados a través de un router](/posts/images/wifi8-router.webp)
+![Túnel privado de Tailscale entre tu Mac en casa y tu iPhone, sin abrir puertos en el router](/posts/images/hermes-tailscale-red-privada.webp)
 
 ---
 
@@ -95,7 +95,7 @@ Deberías ver algo como `0.0.0.0:9119` o `*:9119`. Eso significa que cualquier d
 
 ## Paso 6: Instala Tailscale en tu iPhone
 
-![Tu Mac y tu iOS formando parte de la misma red privada](/posts/images/virtual-mac-ipad-macos.webp)
+![iPhone usando Hermes desde fuera de casa, conectado a la red privada de Tailscale](/posts/images/hermes-tailscale-iphone.webp)
 
 1. Descarga Tailscale desde la App Store.
 2. Inicia sesión con la **misma cuenta** que usaste en el Mac.
