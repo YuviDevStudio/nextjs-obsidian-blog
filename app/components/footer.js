@@ -69,7 +69,7 @@ export default function Footer() {
               <i className="text-red-700">ota</i>
               <span>EDRA</span>
             </Link>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Salud, tecnología, entretenimiento y más.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function Footer() {
               {socialLinks.map((social) => (
                 <Link
                   key={social.label}
-                  className="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-sky-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all duration-250"
+                  className="cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-sky-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all duration-250"
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-slate-500">
+        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-4">
             <Link
               href="/acerca-de"

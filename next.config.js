@@ -18,6 +18,22 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains',
+          },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin-allow-popups',
+          },
+        ],
+      },
+      {
         source: '/posts/images/:path*',
         headers: [
           {
@@ -27,7 +43,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/favicon.png',
+        source: '/favicon.:ext(png|ico)',
         headers: [
           {
             key: 'Cache-Control',

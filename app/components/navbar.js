@@ -162,7 +162,7 @@ export default function Navbar({ searchPosts = [] }) {
         ref={menuRef}
         id="site-menu"
         className={`fixed top-0 left-0 w-[280px] sm:w-[350px] h-full bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 transform ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out z-[60] shadow-2xl flex flex-col`}
-        aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen ? true : undefined}
       >
         <div className="flex flex-col h-full">
           <div className="p-4 md:p-6 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">

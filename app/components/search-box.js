@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useRef, useEffect } from 'react'
+import { useState, useMemo, useRef, useEffect, useId } from 'react'
 import Link from 'next/link'
 
 /**
@@ -18,6 +18,7 @@ export default function SearchBox({
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
   const inputRef = useRef(null)
+  const listboxId = useId()
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -72,9 +73,11 @@ export default function SearchBox({
         onFocus={() => setOpen(true)}
         placeholder={placeholder}
         autoComplete="off"
+        role="combobox"
         aria-label="Buscar en el blog"
-        aria-expanded={open && results.length > 0}
-        aria-controls="search-results"
+        aria-expanded={open && query.trim().length > 0}
+        aria-controls={listboxId}
+        aria-autocomplete="list"
         className={
           inputClassName ||
           'w-full p-2.5 pl-10 border border-slate-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-400 dark:placeholder:text-slate-500'
@@ -83,17 +86,18 @@ export default function SearchBox({
 
       {open && query.trim() && (
         <ul
-          id="search-results"
+          id={listboxId}
           role="listbox"
+          aria-label="Resultados de búsqueda"
           className="absolute z-50 mt-1.5 w-full max-h-72 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
+            <li role="option" aria-selected="false" className="px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
               No se encontraron artículos
             </li>
           ) : (
             results.map((post) => (
-              <li key={post.id} role="option">
+              <li key={post.id} role="option" aria-selected="false">
                 <Link
                   href={`/${post.id}`}
                   className="block px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100 hover:bg-indigo-50 dark:hover:bg-slate-800 !no-underline border-b border-slate-100 dark:border-slate-800 last:border-0"

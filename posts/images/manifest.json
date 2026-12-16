@@ -1008,5 +1008,35 @@
       "1280": 1280
     },
     "version": "6c4a51c0"
+  },
+  "hermes-tailscale-portada.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "caa98074"
+  },
+  "hermes-tailscale-red-privada.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "9ad356d3"
+  },
+  "hermes-tailscale-iphone.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "372be9f3"
   }
 }
