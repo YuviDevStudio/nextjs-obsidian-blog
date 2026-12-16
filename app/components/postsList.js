@@ -11,7 +11,7 @@ export default function PostsList({ posts = [], title = 'Lo Último' }) {
           <h2 className="text-xl md:text-2xl font-bold font-display tracking-tight text-black dark:text-slate-100">
             {title}
           </h2>
-          <span className="text-xs text-black dark:text-slate-500 font-medium">
+          <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
             {posts.length} {posts.length === 1 ? 'artículo' : 'artículos'}
           </span>
         </div>
