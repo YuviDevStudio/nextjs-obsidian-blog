@@ -137,3 +137,5 @@ En el iPhone, desactiva el Wi-Fi y usa datos móviles. Abre la app de Hermes, en
 ---
 
 ¡Listo! Ya puedes usar Hermes desde tu iPhone en cualquier lugar con datos móviles, de forma segura y sin dejar tu servidor expuesto al público.
+
+¿Tienes un iPad Pro M1/M2 guardado? También puedes [instalar macOS en el iPad con Virtual Mac](/macos-en-ipad-como-instalarlo-con-virtual-mac-paso-a-paso) y convertirlo en un Mac portátil.
