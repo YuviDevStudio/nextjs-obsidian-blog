@@ -36,7 +36,7 @@ export default function sitemap() {
     // to avoid duplicate-content confusion in Search Console.
     ...posts.map((post) => ({
       url: `${SITE_URL}/${post.id}`,
-      lastModified: post.date ? new Date(post.date) : now,
+      lastModified: post.updated || post.date ? new Date(post.updated || post.date) : now,
       changeFrequency: 'weekly',
       priority: 0.8,
     })),

@@ -3,6 +3,7 @@ title: "Cómo calibrar el mando de PS5 y eliminar el stick drift (DualSense, Xbo
 description: "Cómo calibrar el mando PS5 (DualSense) sin abrirlo y eliminar el stick drift en 5 minutos, con la herramienta gratuita DualShock Calibration GUI. También Xbox, Switch y PC."
 date: 2026-08-07
 updated: 2026-12-18
+slug: como-calibrar-un-mando-y-solucionar-el-stick-drift-guia-paso-a-paso-para-ps5-xbox-switch-y-pc
 tags: [videojuegos, tecnologia, guias, gaming, mandos]
 keywords: ["calibrar mando PS5", "calibrar mandos Xbox", "stick drift solucion", "joystick drift", "movimientos fantasma", "calibrar Joy-Con", "DualSense drift", "zona muerta mando"]
 categories: [Tecnología, Videojuegos]
