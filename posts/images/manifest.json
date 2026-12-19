@@ -1038,5 +1038,15 @@
       "1280": 1280
     },
     "version": "372be9f3"
+  },
+  "agentes-ia-dia-a-dia-portada.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "ec320967"
   }
 }
