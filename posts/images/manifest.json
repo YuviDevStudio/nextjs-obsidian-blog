@@ -1048,5 +1048,25 @@
       "1280": 1280
     },
     "version": "ec320967"
+  },
+  "agentes-ia-hermes-escritorio.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "220d2cb6"
+  },
+  "agentes-ia-hermes-movil.webp": {
+    "baseWidth": 1600,
+    "variants": {
+      "480": 480,
+      "640": 640,
+      "960": 960,
+      "1280": 1280
+    },
+    "version": "ec0beade"
   }
 }

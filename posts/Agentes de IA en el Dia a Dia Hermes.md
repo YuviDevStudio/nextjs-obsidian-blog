@@ -18,6 +18,8 @@ Todo el mundo habla de agentes de IA, pero casi nadie cuenta qué hacen en un ma
 
 Mi agente vive en casa. Yo, la mayor parte del día, no. Sin una forma segura de llegar a él desde fuera, Hermes sería un juguete de escritorio.
 
+![Hermes trabajando en el ordenador de casa, con su panel de tareas y conversaciones](/posts/images/agentes-ia-hermes-escritorio.webp)
+
 La solución que uso es Tailscale, una red privada que conecta mi iPhone con el equipo de casa como si estuvieran en la misma habitación, sin abrir puertos a internet. Lo expliqué paso a paso en [cómo acceder a Hermes desde el iPhone cuando no estás en casa](/acceder-a-hermes-desde-el-iphone-cuando-no-estas-en-casa-con-tailscale). Con eso resuelto, el agente dejó de ser un experimento y pasó a ser una herramienta diaria.
 
 Ahora uso Hermes más desde el teléfono que desde el escritorio, y desde cualquier parte. Esa es la diferencia entre tener un agente y usar un agente.
@@ -39,6 +41,8 @@ Antes de comprar, comparar o decidir algo técnico, le encargo la primera pasada
 También me ayuda con código y con borradores para este blog: revisar un error, preparar la estructura de un artículo, comprobar que los enlaces internos tienen sentido. Pero eso sí: no publica nada por su cuenta. Prepara, yo reviso, yo edito y yo decido.
 
 Ese patrón — él propone, yo elijo y desarrollo desde su propuesta — es la clave de todo lo demás que cuento aquí.
+
+![Usando Hermes desde el móvil fuera de casa, con avisos y conversación en la app](/posts/images/agentes-ia-hermes-movil.webp)
 
 ## Lo que todavía no hace bien
 
